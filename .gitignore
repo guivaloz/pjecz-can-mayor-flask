@@ -6,5 +6,11 @@ dist/
 wheels/
 *.egg-info
 
+# Seed CSV
+*.csv
+
 # Virtual environments
 .venv
+
+# Bash scripts
+.bashrc
