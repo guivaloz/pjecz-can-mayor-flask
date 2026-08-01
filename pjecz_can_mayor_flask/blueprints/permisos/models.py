@@ -16,7 +16,12 @@ class Permiso(database.Model, UniversalMixin):
     MODIFICAR = 2
     CREAR = 3
     ADMINISTRAR = 4
-    NIVELES: dict[int, str]
+    NIVELES = {
+        1: "Ver",
+        2: "Modificar",
+        3: "Crear",
+        4: "Administrar",
+    }
 
     # Nombre de la tabla
     __tablename__ = "permisos"
@@ -33,16 +38,6 @@ class Permiso(database.Model, UniversalMixin):
     # Columnas
     nombre: Mapped[str] = mapped_column(String(256), unique=True)
     nivel: Mapped[int]
-
-    def __init__(self):
-        """Constructor"""
-        super().__init__()
-        self.NIVELES = {
-            self.VER: "Ver",
-            self.MODIFICAR: "Modificar",
-            self.CREAR: "Crear",
-            self.ADMINISTRAR: "Administrar",
-        }
 
     @property
     def rol_nombre(self):

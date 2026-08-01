@@ -12,7 +12,10 @@ from pjecz_can_mayor_flask.lib.universal_mixin import UniversalMixin
 class EntradaSalida(database.Model, UniversalMixin):
     """Entrada-Salida"""
 
-    TIPOS: dict[str, str]
+    TIPOS = {
+        "INGRESO": "Ingresó",
+        "SALIO": "Salió",
+    }
 
     # Nombre de la tabla
     __tablename__ = "entradas_salidas"
@@ -25,17 +28,8 @@ class EntradaSalida(database.Model, UniversalMixin):
     usuario: Mapped["Usuario"] = relationship(back_populates="entradas_salidas")
 
     # Columnas
-    tipo: Mapped[str]
+    tipo: Mapped[str] = mapped_column(Enum(*TIPOS, name="entradas_salidas_tipos", native_enum=False), index=True)
     direccion_ip: Mapped[str] = mapped_column(String(64))
-
-    def __init__(self):
-        """Constructor"""
-        super().__init__()
-        self.TIPOS = {
-            "INGRESO": "Ingresó",
-            "SALIO": "Salió",
-        }
-        self.tipo = mapped_column(Enum(*self.TIPOS, name="entradas_salidas_tipos", native_enum=False), index=True)
 
     def __repr__(self):
         """Representación"""
