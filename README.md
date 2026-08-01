@@ -44,7 +44,7 @@ Sistema web para administrar archivos usado por el Archivo Judicial General.
 Crear el entorno virtual
 
 ```bash
-python3.11 -m venv .venv
+python3.14 -m venv .venv
 ```
 
 Ingresar al entorno virtual
@@ -67,7 +67,11 @@ uv sync
 
 ## Configuración
 
-Crear un archivo `.env` en la raíz del proyecto con las variables
+Copiar el archivo de ejemplo `.env.example` a `.env` en la raíz del proyecto y definir las variables de entorno necesarias para la aplicación, por ejemplo:
+
+```bash
+cp .env.example .env
+```
 
 Crear un archivo `.bashrc` que se ejecute al iniciar la terminal para cargar las variables de entorno y entrar al entorno virtual
 
