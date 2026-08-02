@@ -56,5 +56,12 @@ reportUndefinedVariable = "warning"
 exclude = ["**/tests"]
 
 [tool.ruff]
-ignore = ["F821"]
+ignore = ["F821", "RUF012"]
 line-length = 128
+
+[dependency-groups]
+dev = [
+    "black>=26.5.1",
+    "isort>=8.0.1",
+    "pytest>=9.1.1",
+]
