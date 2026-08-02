@@ -1,7 +1,7 @@
 [project]
 name = "pjecz-can-mayor-flask"
-version = "0.1.0"
-description = "Plataforma para el Archivo Judicial General."
+version = "0.1.1"
+description = "Sistema web para administrar el Archivo Judicial General."
 readme = "README.md"
 requires-python = ">=3.14"
 dependencies = [

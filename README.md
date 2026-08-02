@@ -1,6 +1,6 @@
 # pjecz-can-mayor-flask
 
-Sistema web para administrar archivos usado por el Archivo Judicial General.
+Sistema web para administrar el Archivo Judicial General.
 
 ## Tecnologías utilizadas
 
