@@ -548,7 +548,7 @@ def respaldar_usuarios_roles():
 def inicializar():
     """Inicializar la base de datos"""
     console = Console()
-    if DEPLOYMENT_ENVIRONMENT != "DEVELOPMENT":
+    if DEPLOYMENT_ENVIRONMENT.startswith("PRODUCTION"):
         console.print(f"[red]PROHIBIDO: No se inicializa porque DEPLOYMENT_ENVIRONMENT es {DEPLOYMENT_ENVIRONMENT}.")
         sys.exit(1)
     database.drop_all()
@@ -560,8 +560,8 @@ def inicializar():
 def alimentar():
     """Alimentar la base de datos con los datos en los archivos CSV en la carpeta 'seed'"""
     console = Console()
-    if DEPLOYMENT_ENVIRONMENT == "PRODUCTION":
-        console.print("[red]PROHIBIDO: No se inicializa porque este es el servidor de producción.")
+    if DEPLOYMENT_ENVIRONMENT.startswith("PRODUCTION"):
+        console.print(f"[red]PROHIBIDO: No se inicializa porque DEPLOYMENT_ENVIRONMENT es {DEPLOYMENT_ENVIRONMENT}.")
         sys.exit(1)
     alimentar_modulos()
     alimentar_roles()
