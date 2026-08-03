@@ -2,7 +2,8 @@
 Arc Documento Tipo, modelos
 """
 
-from sqlalchemy.orm import Mapped, mapped_column
+from sqlalchemy import String
+from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from pjecz_can_mayor_flask.config.extensions import database
 from pjecz_can_mayor_flask.lib.universal_mixin import UniversalMixin
@@ -20,8 +21,11 @@ class ArcDocumentoTipo(database.Model, UniversalMixin):
     # Claves foráneas
 
     # Columnas
+    nombre: Mapped[str] = mapped_column(String(32), unique=True)
 
     # Hijos
+    arc_documentos: Mapped[list["ArcDocumento"]] = relationship(back_populates="arc_documento_tipo")
+    arc_remesas: Mapped[list["ArcRemesa"]] = relationship(back_populates="arc_documento_tipo")
 
     def __repr__(self):
         """Representación"""

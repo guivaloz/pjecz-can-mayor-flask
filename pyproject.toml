@@ -56,7 +56,7 @@ reportUndefinedVariable = "warning"
 exclude = ["**/tests"]
 
 [tool.ruff]
-ignore = ["F821", "RUF012"]
+ignore = ["F821", "RUF012", "UP045"]
 line-length = 128
 
 [dependency-groups]

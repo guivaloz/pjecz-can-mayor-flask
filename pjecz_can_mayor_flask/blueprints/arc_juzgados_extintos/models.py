@@ -2,7 +2,8 @@
 Arc Juzgado Extinto, modelos
 """
 
-from sqlalchemy.orm import Mapped, mapped_column
+from sqlalchemy import ForeignKey, String
+from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from pjecz_can_mayor_flask.config.extensions import database
 from pjecz_can_mayor_flask.lib.universal_mixin import UniversalMixin
@@ -18,10 +19,16 @@ class ArcJuzgadoExtinto(database.Model, UniversalMixin):
     id: Mapped[int] = mapped_column(primary_key=True)
 
     # Claves foráneas
+    distrito_id: Mapped[int] = mapped_column(ForeignKey("distritos.id"))
+    distrito: Mapped["Distrito"] = relationship(back_populates="arc_juzgados_extintos")
 
     # Columnas
+    clave: Mapped[str] = mapped_column(String(16), unique=True)
+    descripcion_corta: Mapped[str] = mapped_column(String(64))
+    descripcion: Mapped[str] = mapped_column(String(256))
 
     # Hijos
+    arc_documentos: Mapped[list["ArcDocumento"]] = relationship(back_populates="arc_juzgado_origen")
 
     def __repr__(self):
         """Representación"""
