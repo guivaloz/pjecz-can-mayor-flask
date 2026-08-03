@@ -1,0 +1,32 @@
+{% extends 'layouts/app.jinja2' %}
+{% import 'macros/detail.jinja2' as detail %}
+{% import 'macros/topbar.jinja2' as topbar %}
+
+{% block title %}Bitácora de Documento {{ arc_documento_bitacora.id }}{% endblock %}
+
+{% block topbar_actions %}
+    {% call topbar.page_buttons('Bitácora de Documento ' + arc_documento_bitacora.id|string) %}
+        {{ topbar.button_previous('Bitácoras de Documentos', url_for('arc_documentos_bitacoras.list_active')) }}
+    {% endcall %}
+{% endblock %}
+
+{% block content %}
+    {% call detail.card(estatus=arc_documento_bitacora.estatus) %}
+        <div class="row">
+            {{ detail.label_value_big('Creado', arc_documento_bitacora.creado.strftime('%Y-%m-%d %H:%M:%S')) }}
+            {% if current_user.can_view('ARC DOCUMENTOS') %}
+                {{ detail.label_value('Documento', arc_documento_bitacora.arc_documento.expediente, url_for('arc_documentos.detail', arc_documento_id=arc_documento_bitacora.arc_documento_id)) }}
+            {% else %}
+                {{ detail.label_value('Documento', arc_documento_bitacora.arc_documento.expediente) }}
+            {% endif %}
+            {% if current_user.can_view('USUARIOS') %}
+                {{ detail.label_value('Usuario', arc_documento_bitacora.usuario.email, url_for('usuarios.detail', usuario_id=arc_documento_bitacora.usuario_id)) }}
+            {% else %}
+                {{ detail.label_value('Usuario', arc_documento_bitacora.usuario.email) }}
+            {% endif %}
+            {{ detail.label_value('Acción', arc_documento_bitacora.accion) }}
+            {{ detail.label_value('Fojas', arc_documento_bitacora.fojas) }}
+            {{ detail.label_value('Observaciones', arc_documento_bitacora.observaciones) }}
+        </div>
+    {% endcall %}
+{% endblock %}

@@ -1,0 +1,43 @@
+{% extends 'layouts/app.jinja2' %}
+{% import 'macros/detail.jinja2' as detail %}
+{% import 'macros/topbar.jinja2' as topbar %}
+
+{% block title %}Documento {{ arc_documento.expediente }}{% endblock %}
+
+{% block topbar_actions %}
+    {% call topbar.page_buttons('Documento ' + arc_documento.expediente) %}
+        {{ topbar.button_previous('Documentos', url_for('arc_documentos.list_active')) }}
+    {% endcall %}
+{% endblock %}
+
+{% block content %}
+    {% call detail.card(estatus=arc_documento.estatus) %}
+        <div class="row">
+            {{ detail.label_value_big('Expediente', arc_documento.expediente) }}
+            {{ detail.label_value('Actor', arc_documento.actor) }}
+            {{ detail.label_value('Demandado', arc_documento.demandado) }}
+            {{ detail.label_value('Juicio', arc_documento.juicio) }}
+            {{ detail.label_value('Año', arc_documento.anio) }}
+            {{ detail.label_value('Fojas', arc_documento.fojas) }}
+            {{ detail.label_value('Tipo de Juzgado', arc_documento.tipo_juzgado) }}
+            {{ detail.label_value('Ubicación', arc_documento.ubicacion) }}
+            {% if current_user.can_view('AUTORIDADES') %}
+                {{ detail.label_value('Autoridad', arc_documento.autoridad.clave, url_for('autoridades.detail', autoridad_id=arc_documento.autoridad_id)) }}
+            {% else %}
+                {{ detail.label_value('Autoridad', arc_documento.autoridad.clave) }}
+            {% endif %}
+            {% if current_user.can_view('ARC JUZGADOS EXTINTOS') %}
+                {{ detail.label_value('Juzgado de origen', arc_documento.arc_juzgado_origen.clave, url_for('arc_juzgados_extintos.detail', arc_juzgado_extinto_id=arc_documento.arc_juzgado_origen_id)) }}
+            {% else %}
+                {{ detail.label_value('Juzgado de origen', arc_documento.arc_juzgado_origen.clave) }}
+            {% endif %}
+            {{ detail.label_value('Juzgados de origen (claves)', arc_documento.arc_juzgados_origen_claves) }}
+            {% if current_user.can_view('ARC DOCUMENTOS TIPOS') %}
+                {{ detail.label_value('Tipo de documento', arc_documento.arc_documento_tipo.nombre, url_for('arc_documentos_tipos.detail', arc_documento_tipo_id=arc_documento.arc_documento_tipo_id)) }}
+            {% else %}
+                {{ detail.label_value('Tipo de documento', arc_documento.arc_documento_tipo.nombre) }}
+            {% endif %}
+            {{ detail.label_value('Notas', arc_documento.notas) }}
+        </div>
+    {% endcall %}
+{% endblock %}

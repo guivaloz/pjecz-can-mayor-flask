@@ -1,0 +1,80 @@
+{% extends 'layouts/app.jinja2' %}
+{% import 'macros/list.jinja2' as list %}
+{% import 'macros/topbar.jinja2' as topbar %}
+
+{% block title %}{{ titulo }}{% endblock %}
+
+{% block topbar_actions %}
+    {% call topbar.page_buttons(titulo) %}
+        {% if current_user.can_admin('ARC DOCUMENTOS BITACORAS') %}
+            {% if estatus == 'A' %}{{ topbar.button_list_inactive('Inactivas', url_for('arc_documentos_bitacoras.list_inactive')) }}{% endif %}
+            {% if estatus == 'B' %}{{ topbar.button_list_active('Activas', url_for('arc_documentos_bitacoras.list_active')) }}{% endif %}
+        {% endif %}
+    {% endcall %}
+{% endblock %}
+
+{% block content %}
+    {% call list.card() %}
+        <!-- Filtros Bitácoras de Documentos -->
+        <div class="row">
+            <div class="col">
+                <form class="row g-1 mb-3" id="filtradorForm" onsubmit="filtrosArcDocumentosBitacoras.buscar(); return false;">
+                    <div class="col-4">
+                        <div class="form-floating">
+                            <input id="filtroArcDocumentoBitacoraAccion" type="text" class="form-control" aria-label="Acción" style="text-transform: uppercase;">
+                            <label for="filtroArcDocumentoBitacoraAccion">Acción</label>
+                        </div>
+                    </div>
+                    <div class="col-8 text-end">
+                        <button title="Buscar" class="btn btn-primary btn-lg" onclick="filtrosArcDocumentosBitacoras.buscar(); return false;" id="button-buscar"><span class="mdi mdi-magnify"></span></button>
+                        <button title="Limpiar" class="btn btn-warning btn-lg" type="reset" onclick="filtrosArcDocumentosBitacoras.limpiar();" id="button-limpiar"><span class="mdi mdi-broom"></span></button>
+                    </div>
+                </form>
+            </div>
+        </div>
+        <!-- Datatable Bitácoras de Documentos -->
+        <table id="arc_documentos_bitacoras_datatable" class="table {% if estatus == 'B'%}table-dark{% endif %} display nowrap" style="width:100%">
+            <thead>
+                <tr>
+                    <th>Creado</th>
+                    <th>Documento</th>
+                    <th>Usuario</th>
+                    <th>Acción</th>
+                    <th>Fojas</th>
+                </tr>
+            </thead>
+        </table>
+    {% endcall %}
+{% endblock %}
+
+{% block custom_javascript %}
+    <script src="/static/js/datatables-constructor.js"></script>
+    <script src="/static/js/datatables-filtros.js"></script>
+    <script>
+        // DataTable Bitácoras de Documentos
+        const constructorDataTable = new ConfigDataTable( '{{ csrf_token() }}' );
+        let configDTArcDocumentosBitacoras = constructorDataTable.config();
+        configDTArcDocumentosBitacoras['ajax']['url'] = "{{ url_for('arc_documentos_bitacoras.datatable_json') }}";
+        configDTArcDocumentosBitacoras['ajax']['data'] = {{ filtros }};
+        configDTArcDocumentosBitacoras['columns'] = [
+            { data: 'detalle' },
+            { data: 'documento' },
+            { data: 'usuario' },
+            { data: 'accion' },
+            { data: 'fojas' }
+        ];
+        configDTArcDocumentosBitacoras['columnDefs'] = [
+            {
+                targets: 0, // detalle
+                data: null,
+                render: function(data, type, row, meta) {
+                    return '<a href="' + data.url + '">' + data.creado + '</a>';
+                }
+            }
+        ];
+        // Filtros Bitácoras de Documentos
+        const filtrosArcDocumentosBitacoras = new FiltrosDataTable('#arc_documentos_bitacoras_datatable', configDTArcDocumentosBitacoras);
+        filtrosArcDocumentosBitacoras.agregarInput('filtroArcDocumentoBitacoraAccion', 'accion');
+        filtrosArcDocumentosBitacoras.precargar();
+    </script>
+{% endblock %}

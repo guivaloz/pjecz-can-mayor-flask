@@ -1,16 +1,24 @@
-# Python-generated files
-__pycache__/
-*.py[oc]
-build/
-dist/
-wheels/
-*.egg-info
+.directory
+.DS_Store
+.~lock.*
 
-# Seed CSV
 *.csv
+*.log
+*.py[cod]
+*.sqlite3
+*.sqlite3-journal
+*.session.sql
+*.sql
+*.xls
+*.xlsx
 
-# Virtual environments
-.venv
-
-# Bash scripts
 .bashrc
+.env
+
+__pycache__/
+*.egg-info/
+
+/.venv/
+/venv/
+
+gclouddeploy.sh

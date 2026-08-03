@@ -1,0 +1,31 @@
+{% extends 'layouts/app.jinja2' %}
+{% import 'macros/detail.jinja2' as detail %}
+{% import 'macros/topbar.jinja2' as topbar %}
+
+{% block title %}Bitácora de Remesa {{ arc_remesa_bitacora.id }}{% endblock %}
+
+{% block topbar_actions %}
+    {% call topbar.page_buttons('Bitácora de Remesa ' + arc_remesa_bitacora.id|string) %}
+        {{ topbar.button_previous('Bitácoras de Remesas', url_for('arc_remesas_bitacoras.list_active')) }}
+    {% endcall %}
+{% endblock %}
+
+{% block content %}
+    {% call detail.card(estatus=arc_remesa_bitacora.estatus) %}
+        <div class="row">
+            {{ detail.label_value_big('Creado', arc_remesa_bitacora.creado.strftime('%Y-%m-%d %H:%M:%S')) }}
+            {% if current_user.can_view('ARC REMESAS') %}
+                {{ detail.label_value('Remesa', arc_remesa_bitacora.arc_remesa_id, url_for('arc_remesas.detail', arc_remesa_id=arc_remesa_bitacora.arc_remesa_id)) }}
+            {% else %}
+                {{ detail.label_value('Remesa', arc_remesa_bitacora.arc_remesa_id) }}
+            {% endif %}
+            {% if current_user.can_view('USUARIOS') %}
+                {{ detail.label_value('Usuario', arc_remesa_bitacora.usuario.email, url_for('usuarios.detail', usuario_id=arc_remesa_bitacora.usuario_id)) }}
+            {% else %}
+                {{ detail.label_value('Usuario', arc_remesa_bitacora.usuario.email) }}
+            {% endif %}
+            {{ detail.label_value('Acción', arc_remesa_bitacora.accion) }}
+            {{ detail.label_value('Observaciones', arc_remesa_bitacora.observaciones) }}
+        </div>
+    {% endcall %}
+{% endblock %}

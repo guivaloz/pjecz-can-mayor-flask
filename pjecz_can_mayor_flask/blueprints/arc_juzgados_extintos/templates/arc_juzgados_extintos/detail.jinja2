@@ -1,0 +1,26 @@
+{% extends 'layouts/app.jinja2' %}
+{% import 'macros/detail.jinja2' as detail %}
+{% import 'macros/topbar.jinja2' as topbar %}
+
+{% block title %}Juzgado Extinto {{ arc_juzgado_extinto.clave }}{% endblock %}
+
+{% block topbar_actions %}
+    {% call topbar.page_buttons('Juzgado Extinto ' + arc_juzgado_extinto.clave) %}
+        {{ topbar.button_previous('Juzgados Extintos', url_for('arc_juzgados_extintos.list_active')) }}
+    {% endcall %}
+{% endblock %}
+
+{% block content %}
+    {% call detail.card(estatus=arc_juzgado_extinto.estatus) %}
+        <div class="row">
+            {{ detail.label_value_big('Clave', arc_juzgado_extinto.clave) }}
+            {{ detail.label_value('Descripción corta', arc_juzgado_extinto.descripcion_corta) }}
+            {{ detail.label_value('Descripción', arc_juzgado_extinto.descripcion) }}
+            {% if current_user.can_view('DISTRITOS') %}
+                {{ detail.label_value('Distrito', arc_juzgado_extinto.distrito.clave, url_for('distritos.detail', distrito_id=arc_juzgado_extinto.distrito_id)) }}
+            {% else %}
+                {{ detail.label_value('Distrito', arc_juzgado_extinto.distrito.clave) }}
+            {% endif %}
+        </div>
+    {% endcall %}
+{% endblock %}

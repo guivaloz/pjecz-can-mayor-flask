@@ -1,0 +1,103 @@
+{% extends 'layouts/app.jinja2' %}
+{% import 'macros/list.jinja2' as list %}
+{% import 'macros/topbar.jinja2' as topbar %}
+
+{% block title %}{{ titulo }}{% endblock %}
+
+{% block topbar_actions %}
+    {% call topbar.page_buttons(titulo) %}
+        {% if current_user.can_admin('ARC DOCUMENTOS') %}
+            {% if estatus == 'A' %}{{ topbar.button_list_inactive('Inactivos', url_for('arc_documentos.list_inactive')) }}{% endif %}
+            {% if estatus == 'B' %}{{ topbar.button_list_active('Activos', url_for('arc_documentos.list_active')) }}{% endif %}
+        {% endif %}
+    {% endcall %}
+{% endblock %}
+
+{% block content %}
+    {% call list.card() %}
+        <!-- Filtros Documentos -->
+        <div class="row">
+            <div class="col">
+                <form class="row g-1 mb-3" id="filtradorForm" onsubmit="filtrosArcDocumentos.buscar(); return false;">
+                    <div class="col-2">
+                        <div class="form-floating">
+                            <input id="filtroArcDocumentoExpediente" type="text" class="form-control" aria-label="Expediente" style="text-transform: uppercase;">
+                            <label for="filtroArcDocumentoExpediente">Expediente</label>
+                        </div>
+                    </div>
+                    <div class="col-3">
+                        <div class="form-floating">
+                            <input id="filtroArcDocumentoActor" type="text" class="form-control" aria-label="Actor" style="text-transform: uppercase;">
+                            <label for="filtroArcDocumentoActor">Actor</label>
+                        </div>
+                    </div>
+                    <div class="col-3">
+                        <div class="form-floating">
+                            <input id="filtroArcDocumentoDemandado" type="text" class="form-control" aria-label="Demandado" style="text-transform: uppercase;">
+                            <label for="filtroArcDocumentoDemandado">Demandado</label>
+                        </div>
+                    </div>
+                    <div class="col-2">
+                        <div class="form-floating">
+                            <input id="filtroArcDocumentoJuicio" type="text" class="form-control" aria-label="Juicio" style="text-transform: uppercase;">
+                            <label for="filtroArcDocumentoJuicio">Juicio</label>
+                        </div>
+                    </div>
+                    <div class="col-2 text-end">
+                        <button title="Buscar" class="btn btn-primary btn-lg" onclick="filtrosArcDocumentos.buscar(); return false;" id="button-buscar"><span class="mdi mdi-magnify"></span></button>
+                        <button title="Limpiar" class="btn btn-warning btn-lg" type="reset" onclick="filtrosArcDocumentos.limpiar();" id="button-limpiar"><span class="mdi mdi-broom"></span></button>
+                    </div>
+                </form>
+            </div>
+        </div>
+        <!-- Datatable Documentos -->
+        <table id="arc_documentos_datatable" class="table {% if estatus == 'B'%}table-dark{% endif %} display nowrap" style="width:100%">
+            <thead>
+                <tr>
+                    <th>Expediente</th>
+                    <th>Actor</th>
+                    <th>Demandado</th>
+                    <th>Juicio</th>
+                    <th>Tipo</th>
+                    <th>Ubicación</th>
+                </tr>
+            </thead>
+        </table>
+    {% endcall %}
+{% endblock %}
+
+{% block custom_javascript %}
+    <script src="/static/js/datatables-constructor.js"></script>
+    <script src="/static/js/datatables-filtros.js"></script>
+    <script>
+        // DataTable Documentos
+        const constructorDataTable = new ConfigDataTable( '{{ csrf_token() }}' );
+        let configDTArcDocumentos = constructorDataTable.config();
+        configDTArcDocumentos['ajax']['url'] = "{{ url_for('arc_documentos.datatable_json') }}";
+        configDTArcDocumentos['ajax']['data'] = {{ filtros }};
+        configDTArcDocumentos['columns'] = [
+            { data: 'detalle' },
+            { data: 'actor' },
+            { data: 'demandado' },
+            { data: 'juicio' },
+            { data: 'tipo' },
+            { data: 'ubicacion' }
+        ];
+        configDTArcDocumentos['columnDefs'] = [
+            {
+                targets: 0, // detalle
+                data: null,
+                render: function(data, type, row, meta) {
+                    return '<a href="' + data.url + '">' + data.expediente + '</a>';
+                }
+            }
+        ];
+        // Filtros Documentos
+        const filtrosArcDocumentos = new FiltrosDataTable('#arc_documentos_datatable', configDTArcDocumentos);
+        filtrosArcDocumentos.agregarInput('filtroArcDocumentoExpediente', 'expediente');
+        filtrosArcDocumentos.agregarInput('filtroArcDocumentoActor', 'actor');
+        filtrosArcDocumentos.agregarInput('filtroArcDocumentoDemandado', 'demandado');
+        filtrosArcDocumentos.agregarInput('filtroArcDocumentoJuicio', 'juicio');
+        filtrosArcDocumentos.precargar();
+    </script>
+{% endblock %}

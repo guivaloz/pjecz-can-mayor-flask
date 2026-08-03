@@ -4,6 +4,15 @@ PJECZ Can Mayor Flask Application
 
 from flask import Flask
 
+from pjecz_can_mayor_flask.blueprints.arc_documentos.views import arc_documentos
+from pjecz_can_mayor_flask.blueprints.arc_documentos_bitacoras.views import arc_documentos_bitacoras
+from pjecz_can_mayor_flask.blueprints.arc_documentos_tipos.views import arc_documentos_tipos
+from pjecz_can_mayor_flask.blueprints.arc_juzgados_extintos.views import arc_juzgados_extintos
+from pjecz_can_mayor_flask.blueprints.arc_remesas.views import arc_remesas
+from pjecz_can_mayor_flask.blueprints.arc_remesas_bitacoras.views import arc_remesas_bitacoras
+from pjecz_can_mayor_flask.blueprints.arc_remesas_documentos.views import arc_remesas_documentos
+from pjecz_can_mayor_flask.blueprints.arc_solicitudes.views import arc_solicitudes
+from pjecz_can_mayor_flask.blueprints.arc_solicitudes_bitacoras.views import arc_solicitudes_bitacoras
 from pjecz_can_mayor_flask.blueprints.autoridades.views import autoridades
 from pjecz_can_mayor_flask.blueprints.bitacoras.views import bitacoras
 from pjecz_can_mayor_flask.blueprints.distritos.views import distritos
@@ -29,6 +38,15 @@ def create_app():
     app.config.from_object(Settings())
 
     # Register blueprints
+    app.register_blueprint(arc_documentos)
+    app.register_blueprint(arc_documentos_bitacoras)
+    app.register_blueprint(arc_documentos_tipos)
+    app.register_blueprint(arc_juzgados_extintos)
+    app.register_blueprint(arc_remesas)
+    app.register_blueprint(arc_remesas_bitacoras)
+    app.register_blueprint(arc_remesas_documentos)
+    app.register_blueprint(arc_solicitudes)
+    app.register_blueprint(arc_solicitudes_bitacoras)
     app.register_blueprint(autoridades)
     app.register_blueprint(bitacoras)
     app.register_blueprint(distritos)

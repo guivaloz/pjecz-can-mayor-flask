@@ -1,0 +1,42 @@
+{% extends 'layouts/app.jinja2' %}
+{% import 'macros/detail.jinja2' as detail %}
+{% import 'macros/topbar.jinja2' as topbar %}
+
+{% block title %}Solicitud {{ arc_solicitud.id }}{% endblock %}
+
+{% block topbar_actions %}
+    {% call topbar.page_buttons('Solicitud ' + arc_solicitud.id|string) %}
+        {{ topbar.button_previous('Solicitudes', url_for('arc_solicitudes.list_active')) }}
+    {% endcall %}
+{% endblock %}
+
+{% block content %}
+    {% call detail.card(estatus=arc_solicitud.estatus) %}
+        <div class="row">
+            {{ detail.label_value_big('ID', arc_solicitud.id) }}
+            {% if current_user.can_view('ARC DOCUMENTOS') %}
+                {{ detail.label_value('Documento', arc_solicitud.arc_documento.expediente, url_for('arc_documentos.detail', arc_documento_id=arc_solicitud.arc_documento_id)) }}
+            {% else %}
+                {{ detail.label_value('Documento', arc_solicitud.arc_documento.expediente) }}
+            {% endif %}
+            {% if current_user.can_view('AUTORIDADES') %}
+                {{ detail.label_value('Autoridad', arc_solicitud.autoridad.clave, url_for('autoridades.detail', autoridad_id=arc_solicitud.autoridad_id)) }}
+            {% else %}
+                {{ detail.label_value('Autoridad', arc_solicitud.autoridad.clave) }}
+            {% endif %}
+            {% if current_user.can_view('USUARIOS') %}
+                {{ detail.label_value('Archivista asignado', arc_solicitud.usuario_asignado.email, url_for('usuarios.detail', usuario_id=arc_solicitud.usuario_asignado_id)) }}
+            {% else %}
+                {{ detail.label_value('Archivista asignado', arc_solicitud.usuario_asignado.email) }}
+            {% endif %}
+            {{ detail.label_value('Folio', arc_solicitud.num_folio) }}
+            {{ detail.label_value('Estado', arc_solicitud.estado) }}
+            {{ detail.label_value('Razón', arc_solicitud.razon) }}
+            {{ detail.label_value('Fojas', arc_solicitud.fojas) }}
+            {{ detail.label_value('Recepción', arc_solicitud.tiempo_recepcion) }}
+            {{ detail.label_value('Observaciones de la solicitud', arc_solicitud.observaciones_solicitud) }}
+            {{ detail.label_value('Observaciones de la razón', arc_solicitud.observaciones_razon) }}
+            {{ detail.label_value_boolean('Archivado', arc_solicitud.esta_archivado) }}
+        </div>
+    {% endcall %}
+{% endblock %}

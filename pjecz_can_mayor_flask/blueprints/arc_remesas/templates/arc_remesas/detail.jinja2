@@ -1,0 +1,44 @@
+{% extends 'layouts/app.jinja2' %}
+{% import 'macros/detail.jinja2' as detail %}
+{% import 'macros/topbar.jinja2' as topbar %}
+
+{% block title %}Remesa {{ arc_remesa.id }}{% endblock %}
+
+{% block topbar_actions %}
+    {% call topbar.page_buttons('Remesa ' + arc_remesa.id|string) %}
+        {{ topbar.button_previous('Remesas', url_for('arc_remesas.list_active')) }}
+    {% endcall %}
+{% endblock %}
+
+{% block content %}
+    {% call detail.card(estatus=arc_remesa.estatus) %}
+        <div class="row">
+            {{ detail.label_value_big('ID', arc_remesa.id) }}
+            {{ detail.label_value('Año', arc_remesa.anio) }}
+            {{ detail.label_value('Núm. Oficio', arc_remesa.num_oficio) }}
+            {{ detail.label_value('Estado', arc_remesa.estado) }}
+            {{ detail.label_value('Documentos', arc_remesa.num_documentos) }}
+            {{ detail.label_value('Anomalías', arc_remesa.num_anomalias) }}
+            {{ detail.label_value('Enviado', arc_remesa.tiempo_enviado) }}
+            {{ detail.label_value('Anomalía general', arc_remesa.anomalia_general) }}
+            {{ detail.label_value('Observaciones del solicitante', arc_remesa.observaciones_solicitante) }}
+            {{ detail.label_value('Observaciones del archivista', arc_remesa.observaciones_archivista) }}
+            {{ detail.label_value_boolean('Archivado', arc_remesa.esta_archivado) }}
+            {% if current_user.can_view('AUTORIDADES') %}
+                {{ detail.label_value('Autoridad', arc_remesa.autoridad.clave, url_for('autoridades.detail', autoridad_id=arc_remesa.autoridad_id)) }}
+            {% else %}
+                {{ detail.label_value('Autoridad', arc_remesa.autoridad.clave) }}
+            {% endif %}
+            {% if current_user.can_view('USUARIOS') %}
+                {{ detail.label_value('Archivista asignado', arc_remesa.usuario_asignado.email, url_for('usuarios.detail', usuario_id=arc_remesa.usuario_asignado_id)) }}
+            {% else %}
+                {{ detail.label_value('Archivista asignado', arc_remesa.usuario_asignado.email) }}
+            {% endif %}
+            {% if current_user.can_view('ARC DOCUMENTOS TIPOS') %}
+                {{ detail.label_value('Tipo de documento', arc_remesa.arc_documento_tipo.nombre, url_for('arc_documentos_tipos.detail', arc_documento_tipo_id=arc_remesa.arc_documento_tipo_id)) }}
+            {% else %}
+                {{ detail.label_value('Tipo de documento', arc_remesa.arc_documento_tipo.nombre) }}
+            {% endif %}
+        </div>
+    {% endcall %}
+{% endblock %}

@@ -1,0 +1,34 @@
+{% extends 'layouts/app.jinja2' %}
+{% import 'macros/detail.jinja2' as detail %}
+{% import 'macros/topbar.jinja2' as topbar %}
+
+{% block title %}Documento de Remesa {{ arc_remesa_documento.id }}{% endblock %}
+
+{% block topbar_actions %}
+    {% call topbar.page_buttons('Documento de Remesa ' + arc_remesa_documento.id|string) %}
+        {{ topbar.button_previous('Documentos de Remesas', url_for('arc_remesas_documentos.list_active')) }}
+    {% endcall %}
+{% endblock %}
+
+{% block content %}
+    {% call detail.card(estatus=arc_remesa_documento.estatus) %}
+        <div class="row">
+            {{ detail.label_value_big('ID', arc_remesa_documento.id) }}
+            {% if current_user.can_view('ARC DOCUMENTOS') %}
+                {{ detail.label_value('Documento', arc_remesa_documento.arc_documento.expediente, url_for('arc_documentos.detail', arc_documento_id=arc_remesa_documento.arc_documento_id)) }}
+            {% else %}
+                {{ detail.label_value('Documento', arc_remesa_documento.arc_documento.expediente) }}
+            {% endif %}
+            {% if current_user.can_view('ARC REMESAS') %}
+                {{ detail.label_value('Remesa', arc_remesa_documento.arc_remesa_id, url_for('arc_remesas.detail', arc_remesa_id=arc_remesa_documento.arc_remesa_id)) }}
+            {% else %}
+                {{ detail.label_value('Remesa', arc_remesa_documento.arc_remesa_id) }}
+            {% endif %}
+            {{ detail.label_value('Fojas', arc_remesa_documento.fojas) }}
+            {{ detail.label_value('Anomalía', arc_remesa_documento.anomalia) }}
+            {{ detail.label_value('Tipo de Juzgado', arc_remesa_documento.tipo_juzgado) }}
+            {{ detail.label_value('Observaciones del solicitante', arc_remesa_documento.observaciones_solicitante) }}
+            {{ detail.label_value('Observaciones del archivista', arc_remesa_documento.observaciones_archivista) }}
+        </div>
+    {% endcall %}
+{% endblock %}
