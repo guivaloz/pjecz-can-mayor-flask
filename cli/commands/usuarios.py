@@ -5,7 +5,6 @@ CLI Usuarios
 import os
 from datetime import datetime, timedelta
 
-from asn1crypto.util import tzinfo
 import pytz
 from dotenv import load_dotenv
 from rich.console import Console
